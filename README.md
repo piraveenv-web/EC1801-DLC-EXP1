@@ -20,17 +20,48 @@ exp1_boolean_min_tb.v	Verilog testbench
 exp1_boolean_min.vcd	VCD waveform dump generated during simulation
 
 ## Verilog Program
-
-
+'''
+//gedit fun.v
+module fun (
+input wire A, 
+input wire B, 
+output wire F 
+); 
+assign F = (~A) | B ;    // F = A' + B 
+endmodule
+'''
 
 ## TestBench Program
+```
+// gedit tb.v
+module tb;
+    reg A, B;
+    wire F;
+    // Instantiate the design under test (DUT)
+    fun uut (
+        .A(A),
+        .B(B),
+        .F(F)
+    );
 
+    initial begin
+        // ---- VCD dump setup ----
+        $dumpfile("fun.vcd");   // name of the VCD file to be generated
+        $dumpvars(0, tb);   // dump all signals in this testbench hierarchy
 
+        // ---- Apply all 4 input combinations ----
+        $monitor("Time=%0t A=%b B=%b | F=%b", $time, A, B, F);
 
+        A = 0; B = 0; #10;
+        A = 0; B = 1; #10;
+        A = 1; B = 0; #10;
+        A = 1; B = 1; #10;
 
+        #10 $finish;
+    end
 
-
-
+endmodule
+```
     
 ## Truth Table
  
@@ -76,6 +107,7 @@ o	F
 5.	Verify that F = 1 whenever B and D are equal.
 6.	Verify that F = 0 whenever B and D are different.
 The waveform should agree with the truth table.
+<img width="1051" height="507" alt="WhatsApp Image 2026-12-04 at 10 09 33 PM" src="https://github.com/user-attachments/assets/fcfdef39-e76f-463d-a306-e3a517261a2e" />
  
 ### Expected Result
 The Boolean function
@@ -84,7 +116,7 @@ was minimized to F=B'D'+BD.
 and successfully implemented using Verilog HDL.
 
 ## OUTPUT
-
+<img width="1600" height="847" alt="WhatsApp Image 2026-12-04 at 9 53 08 PM" src="https://github.com/user-attachments/assets/3d4e8503-e23c-460b-966f-7ab738dd96e7" />
 
 
 The design was compiled and simulated using Synopsys VCS, and the functionality was verified using DVE waveform analysis.
